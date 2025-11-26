@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feedback-frontend-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: feedback-frontend
+  template:
+    metadata:
+      labels:
+        app: feedback-frontend
+    spec:
+      containers:
+        - name: feedback-frontend
+          image: avadhootdutt/feedback-frontend:v1
+          ports:
+            - containerPort: 80
